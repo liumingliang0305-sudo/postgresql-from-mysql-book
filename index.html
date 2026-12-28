@@ -7,104 +7,204 @@
       name="description"
       content="面向 MySQL 开发者的 PostgreSQL 原理、实践与调优教程"
     />
-    <meta name="theme-color" content="#f7f9fc" />
+    <meta name="theme-color" content="#fafafc" id="theme-color-meta" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data: https:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'"
     />
     <title>从 MySQL 到 PostgreSQL：机制、实践与调优</title>
+    <script src="assets/theme-init.js"></script>
     <link rel="stylesheet" href="assets/styles.css" />
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"
-    ></script>
+    <script defer src="assets/vendor/marked.umd.js"></script>
     <script defer src="assets/app.js"></script>
   </head>
   <body>
-    <div class="reading-progress" aria-hidden="true">
-      <div class="reading-progress__bar" id="reading-progress"></div>
-    </div>
+    <a class="skip-link" href="#main-content">跳至正文</a>
 
-    <header class="site-header">
-      <button
-        class="icon-button menu-button"
-        id="menu-button"
-        type="button"
-        aria-label="打开章节目录"
-        aria-expanded="false"
-        aria-controls="book-sidebar"
-      >
-        <span></span><span></span><span></span>
-      </button>
+    <header class="site-header" id="site-header">
+      <div class="site-header__inner">
+        <div class="site-header__left">
+          <button
+            class="icon-btn menu-btn"
+            id="menu-button"
+            type="button"
+            aria-label="打开书籍目录"
+            aria-expanded="false"
+            aria-controls="book-sidebar"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 5.5h14M3 10h14M3 14.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
 
-      <a class="brand" href="./" aria-label="返回本书前言">
-        <span class="brand__mark" aria-hidden="true">PG</span>
-        <span class="brand__text">
-          <strong>从 MySQL 到 PostgreSQL</strong>
-          <small>机制、实践与调优</small>
-        </span>
-      </a>
+          <button
+            class="icon-btn sidebar-toggle-btn"
+            id="sidebar-toggle-button"
+            type="button"
+            aria-label="切换目录栏显示"
+            aria-pressed="false"
+            title="收起或展开目录"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="2.25" y="3" width="13.5" height="12" rx="2" stroke="currentColor" stroke-width="1.4" />
+              <path d="M6.75 3v12" stroke="currentColor" stroke-width="1.4" />
+            </svg>
+          </button>
 
-      <a
-        class="github-link"
-        href="https://github.com/liumingliang0305-sudo/postgresql-from-mysql-book"
-        target="_blank"
-        rel="noreferrer"
-      >
-        GitHub
-        <span aria-hidden="true">↗</span>
-      </a>
+          <a class="brand" href="./" id="brand-link" aria-label="返回本书前言">
+            <span class="brand__title">从 MySQL 到 PostgreSQL</span>
+          </a>
+        </div>
+
+        <nav class="site-header__actions" aria-label="阅读工具">
+          <button
+            class="header-action search-trigger"
+            id="search-button"
+            type="button"
+            aria-label="搜索全书内容"
+            aria-haspopup="dialog"
+            aria-controls="search-dialog"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="7.2" cy="7.2" r="4.8" stroke="currentColor" stroke-width="1.5" />
+              <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span class="header-action__label">搜索</span>
+            <kbd class="shortcut-hint" aria-hidden="true">/</kbd>
+          </button>
+
+          <button
+            class="icon-btn theme-btn"
+            id="theme-button"
+            type="button"
+            aria-label="切换深色模式"
+            title="切换浅色或深色阅读主题"
+          >
+            <svg class="theme-icon theme-icon--moon" width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M14.7 11.1A6.2 6.2 0 0 1 6.9 3.3a6.2 6.2 0 1 0 7.8 7.8Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" />
+            </svg>
+            <svg class="theme-icon theme-icon--sun" width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="3.2" stroke="currentColor" stroke-width="1.45" />
+              <path d="M9 2.2v1.6M9 14.2v1.6M2.2 9h1.6M14.2 9h1.6M4.2 4.2l1.1 1.1M12.7 12.7l1.1 1.1M13.8 4.2l-1.1 1.1M5.3 12.7l-1.1 1.1" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <a
+            class="header-link"
+            href="https://github.com/liumingliang0305-sudo/postgresql-from-mysql-book"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="在 GitHub 查看本书仓库"
+          >
+            <svg class="header-link__icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.58 2 12.24c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.24C22 6.58 17.52 2 12 2Z" />
+            </svg>
+            <span class="header-link__text">GitHub</span>
+            <span class="header-link__arrow" aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="reading-progress" aria-hidden="true">
+        <div class="reading-progress__bar" id="reading-progress"></div>
+      </div>
     </header>
 
-    <div class="page-shell">
-      <aside class="book-sidebar" id="book-sidebar" aria-label="书籍目录">
-        <div class="sidebar__heading">
-          <span>目录</span>
-          <span id="chapter-count">34 章</span>
+    <div class="page-shell" id="page-shell">
+      <aside class="book-sidebar" id="book-sidebar" aria-label="全书目录">
+        <div class="sidebar__header">
+          <span class="sidebar__title">目录</span>
+          <span class="sidebar__count" id="chapter-count">34 章 · 3 附录</span>
+          <button
+            class="icon-btn sidebar-close-btn"
+            id="sidebar-close-button"
+            type="button"
+            aria-label="关闭目录"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
         </div>
-        <nav id="book-navigation" aria-label="章节导航">
+
+        <nav class="sidebar__nav" id="book-navigation" aria-label="章节导航">
           <div class="nav-skeleton" aria-label="正在加载目录">
             <span></span><span></span><span></span><span></span><span></span>
           </div>
         </nav>
       </aside>
 
-      <button
-        class="sidebar-scrim"
-        id="sidebar-scrim"
-        type="button"
-        aria-label="关闭章节目录"
-        tabindex="-1"
-      ></button>
+      <div class="sidebar-scrim" id="sidebar-scrim" aria-hidden="true"></div>
 
       <main class="reader" id="main-content" tabindex="-1">
-        <div class="article-meta" id="article-meta" aria-live="polite">
-          <span>开始之前</span>
-          <span class="article-meta__rule"></span>
-          <span>PostgreSQL 18</span>
-        </div>
-
-        <article class="markdown-body" id="article-content" aria-live="polite">
-          <div class="article-loading">
+        <article class="book-article" id="article-content" aria-live="polite">
+          <div class="article-loading" aria-label="正在加载章节">
+            <span class="loading-line loading-line--title"></span>
+            <span class="loading-line loading-line--meta"></span>
+            <span class="loading-line"></span>
+            <span class="loading-line"></span>
             <span class="loading-line loading-line--short"></span>
-            <span class="loading-line"></span>
-            <span class="loading-line"></span>
-            <span class="loading-line loading-line--medium"></span>
           </div>
         </article>
 
         <nav class="chapter-pager" id="chapter-pager" aria-label="前后章节"></nav>
+
+        <footer class="reader-footer">
+          <span>从 MySQL 到 PostgreSQL · 机制、实践与调优</span>
+          <span>PostgreSQL 18 基线</span>
+        </footer>
       </main>
 
-      <aside class="page-toc" aria-label="本页目录">
-        <div class="page-toc__title">本页内容</div>
-        <nav id="page-toc"></nav>
+      <aside class="page-toc" id="page-toc-aside" aria-label="本页目录">
+        <div class="page-toc__title">本页目录</div>
+        <nav class="page-toc__nav" id="page-toc"></nav>
       </aside>
+    </div>
+
+    <div
+      class="search-overlay"
+      id="search-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="搜索全书内容"
+      hidden
+    >
+      <div class="search-panel">
+        <div class="search-panel__bar">
+          <svg class="search-panel__icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.3" stroke="currentColor" stroke-width="1.5" />
+            <path d="M12.2 12.2l3.4 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <input
+            class="search-panel__input"
+            id="search-input"
+            type="text"
+            inputmode="search"
+            aria-label="搜索关键词"
+            placeholder="搜索章节、概念或 SQL，例如 VACUUM、MVCC、EXPLAIN..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button
+            class="icon-btn search-close-btn"
+            id="search-close-button"
+            type="button"
+            aria-label="关闭搜索"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="search-panel__status" id="search-status" aria-live="polite"></div>
+        <ul class="search-results" id="search-results" role="listbox"></ul>
+      </div>
     </div>
 
     <noscript>
       <div class="noscript-message">
-        此阅读页面需要 JavaScript 来加载 Markdown。你仍可在 GitHub 仓库中直接阅读章节文件。
+        此阅读页面需要 JavaScript 来加载章节内容。你仍可在 GitHub 仓库中直接阅读 Markdown 章节文件。
       </div>
     </noscript>
   </body>
